@@ -1,6 +1,8 @@
 import api from './api';
 import type { ResumeAnalysisResponse } from '../types';
 
+const RESUME_ANALYSIS_REQUEST_TIMEOUT_MS = 60_000;
+
 export const analyzeResume = async (
   file: File,
   targetRole?: string,
@@ -15,6 +17,7 @@ export const analyzeResume = async (
     headers: {
       'Content-Type': 'multipart/form-data',
     },
+    timeout: RESUME_ANALYSIS_REQUEST_TIMEOUT_MS,
   });
   return response.data;
 };
